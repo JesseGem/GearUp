@@ -1,7 +1,15 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { View, Text, StyleSheet } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { useAuth } from '../hooks/useAuth';
 
-const Tab = createBottomTabNavigator();
+export type DealerTabParamList = {
+  Inventory: undefined;
+  Orders: undefined;
+  Profile: undefined;
+};
+
+const Tab = createBottomTabNavigator<DealerTabParamList>();
 
 function DealerInventoryScreen() {
   return (
@@ -22,10 +30,22 @@ function DealerOrdersScreen() {
 }
 
 function DealerProfileScreen() {
+  const navigation = useNavigation<any>();
+  const { logout } = useAuth();
+
   return (
     <View style={styles.screen}>
       <Text style={styles.title}>Profile</Text>
       <Text style={styles.body}>Update dealer details and access account management tools.</Text>
+      <TouchableOpacity
+        style={styles.logoutButton}
+        onPress={() => {
+          logout();
+          navigation.navigate('Login');
+        }}
+      >
+        <Text style={styles.logoutLabel}>Log out</Text>
+      </TouchableOpacity>
     </View>
   );
 }
@@ -61,5 +81,16 @@ const styles = StyleSheet.create({
   body: {
     color: '#6b7280',
     fontSize: 16,
+  },
+  logoutButton: {
+    marginTop: 24,
+    borderRadius: 12,
+    backgroundColor: '#111827',
+    paddingVertical: 14,
+    alignItems: 'center',
+  },
+  logoutLabel: {
+    color: '#f9fafb',
+    fontWeight: '700',
   },
 });

@@ -13,6 +13,7 @@ type AuthContextType = {
   signIn: (email: string, password: string) => boolean;
   register: (name: string, email: string, password: string) => boolean;
   signOut: () => void;
+  logout: () => void;
   setRole: (role: Role) => void;
 };
 
@@ -34,13 +35,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const signOut = () => setUser(null);
+  const logout = () => signOut();
 
   const setRole = (role: Role) => {
     setUser(current => (current ? { ...current, role } : current));
   };
 
   return (
-    <AuthContext.Provider value={{ user, signIn, register, signOut, setRole }}>
+    <AuthContext.Provider value={{ user, signIn, register, signOut, logout, setRole }}>
       {children}
     </AuthContext.Provider>
   );
