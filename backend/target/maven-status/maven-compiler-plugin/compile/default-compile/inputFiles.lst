@@ -1,0 +1,12 @@
+C:\Users\Jesse\GearUp\backend\src\main\java\com\gearup\api\auth\AuthController.java
+C:\Users\Jesse\GearUp\backend\src\main\java\com\gearup\api\auth\AuthDtos.java
+C:\Users\Jesse\GearUp\backend\src\main\java\com\gearup\api\auth\AuthService.java
+C:\Users\Jesse\GearUp\backend\src\main\java\com\gearup\api\common\ApiException.java
+C:\Users\Jesse\GearUp\backend\src\main\java\com\gearup\api\common\ApiExceptionHandler.java
+C:\Users\Jesse\GearUp\backend\src\main\java\com\gearup\api\config\CorsConfig.java
+C:\Users\Jesse\GearUp\backend\src\main\java\com\gearup\api\dashboard\DashboardController.java
+C:\Users\Jesse\GearUp\backend\src\main\java\com\gearup\api\dashboard\DashboardDtos.java
+C:\Users\Jesse\GearUp\backend\src\main\java\com\gearup\api\dashboard\DashboardService.java
+C:\Users\Jesse\GearUp\backend\src\main\java\com\gearup\api\GearUpApiApplication.java
+C:\Users\Jesse\GearUp\backend\src\main\java\com\gearup\api\user\Role.java
+C:\Users\Jesse\GearUp\backend\src\main\java\com\gearup\api\user\UserAccount.java
