@@ -1,7 +1,9 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { useNavigation } from '@react-navigation/native';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
+import { useMemo } from 'react';
 import { useAuth } from '../hooks/useAuth';
+import { useDashboard } from '../hooks/useDashboard';
 
 export type MechanicTabParamList = {
   Schedule: undefined;
@@ -12,11 +14,29 @@ export type MechanicTabParamList = {
 const Tab = createBottomTabNavigator<MechanicTabParamList>();
 
 function MechanicScheduleScreen() {
+  const fallback = useMemo(() => ({
+    role: 'mechanic' as const,
+    title: 'Mechanic Dashboard',
+    intro: 'Track work orders, parts inventory, and team performance.',
+    stats: [],
+  }), []);
+  const dashboard = useDashboard(fallback);
+
   return (
-    <View style={styles.screen}>
-      <Text style={styles.title}>Schedule</Text>
-      <Text style={styles.body}>See today's jobs and upcoming appointments.</Text>
-    </View>
+    <ScrollView contentContainerStyle={styles.screen}>
+      <Text style={styles.title}>{dashboard.title}</Text>
+      <Text style={styles.body}>{dashboard.intro}</Text>
+      {dashboard.stats.length > 0 && (
+        <View style={styles.statsContainer}>
+          {dashboard.stats.map((stat, i) => (
+            <View key={i} style={styles.statCard}>
+              <Text style={styles.statValue}>{stat.value}</Text>
+              <Text style={styles.statLabel}>{stat.label}</Text>
+            </View>
+          ))}
+        </View>
+      )}
+    </ScrollView>
   );
 }
 
@@ -33,16 +53,18 @@ function MechanicProfileScreen() {
   const navigation = useNavigation<any>();
   const { logout } = useAuth();
 
+  const handleLogout = async () => {
+    await logout();
+    navigation.navigate('Login');
+  };
+
   return (
     <View style={styles.screen}>
       <Text style={styles.title}>Profile</Text>
       <Text style={styles.body}>Manage your mechanic profile and certifications.</Text>
       <TouchableOpacity
         style={styles.logoutButton}
-        onPress={() => {
-          logout();
-          navigation.navigate('Login');
-        }}
+        onPress={handleLogout}
       >
         <Text style={styles.logoutLabel}>Log out</Text>
       </TouchableOpacity>
@@ -68,7 +90,6 @@ export function MechanicTabNavigator() {
 
 const styles = StyleSheet.create({
   screen: {
-    flex: 1,
     padding: 24,
     backgroundColor: '#f3f4f6',
   },
@@ -81,6 +102,32 @@ const styles = StyleSheet.create({
   body: {
     color: '#6b7280',
     fontSize: 16,
+    marginBottom: 20,
+  },
+  statsContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 12,
+    marginBottom: 20,
+  },
+  statCard: {
+    flex: 1,
+    minWidth: '45%',
+    backgroundColor: '#ffffff',
+    borderRadius: 12,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: '#e5e7eb',
+  },
+  statValue: {
+    fontSize: 24,
+    fontWeight: '800',
+    color: '#111827',
+  },
+  statLabel: {
+    color: '#6b7280',
+    marginTop: 6,
+    fontSize: 14,
   },
   logoutButton: {
     marginTop: 24,

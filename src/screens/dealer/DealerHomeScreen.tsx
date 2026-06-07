@@ -1,23 +1,32 @@
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import { useMemo } from 'react';
 import { useNavigation } from '@react-navigation/native';
+import { useDashboard } from '../../hooks/useDashboard';
 
 export function DealerHomeScreen() {
   const navigation = useNavigation<any>();
+  const fallback = useMemo(() => ({
+    role: 'dealer' as const,
+    title: 'Dealer Dashboard',
+    intro: 'View inventory, manage orders, and keep your dealership ready.',
+    stats: [],
+  }), []);
+  const dashboard = useDashboard(fallback);
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.greeting}>Dealer Dashboard</Text>
-      <Text style={styles.intro}>View inventory, manage orders, and keep your dealership ready.</Text>
-      <View style={styles.cardRow}>
-        <View style={styles.statCard}>
-          <Text style={styles.statValue}>42</Text>
-          <Text style={styles.statLabel}>Open Orders</Text>
+      <Text style={styles.greeting}>{dashboard.title}</Text>
+      <Text style={styles.intro}>{dashboard.intro}</Text>
+      {dashboard.stats.length > 0 && (
+        <View style={styles.cardRow}>
+          {dashboard.stats.map((stat, i) => (
+            <View key={i} style={styles.statCard}>
+              <Text style={styles.statValue}>{stat.value}</Text>
+              <Text style={styles.statLabel}>{stat.label}</Text>
+            </View>
+          ))}
         </View>
-        <View style={styles.statCard}>
-          <Text style={styles.statValue}>12</Text>
-          <Text style={styles.statLabel}>New Leads</Text>
-        </View>
-      </View>
+      )}
       <View style={styles.section}>
         <TouchableOpacity style={styles.actionButton} onPress={() => navigation.navigate('Login')}>
           <Text style={styles.actionLabel}>Logout</Text>

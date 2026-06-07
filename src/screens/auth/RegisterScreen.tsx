@@ -16,15 +16,16 @@ export function RegisterScreen({ navigation }: RegisterScreenProps) {
   const [errors, setErrors] = useState({ name: '', email: '', password: '' });
   const auth = useAuth();
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     const nameError = validateName(name) ?? '';
     const emailError = validateEmail(email) ?? '';
     const passwordError = validatePassword(password) ?? '';
     setErrors({ name: nameError, email: emailError, password: passwordError });
 
     if (!nameError && !emailError && !passwordError) {
-      auth.register(name, email, password);
-      navigation.navigate('RoleSelect');
+      const ok = await auth.register(name, email, password);
+      if (ok) navigation.navigate('RoleSelect');
+      else setErrors({ name: '', email: 'Registration failed', password: '' });
     }
   };
 

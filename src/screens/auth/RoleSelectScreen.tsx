@@ -15,8 +15,8 @@ const roles = [
 export function RoleSelectScreen({ navigation }: RoleSelectScreenProps) {
   const { setRole } = useAuth();
 
-  const handleSelect = (screen: keyof RootStackParamList, role: typeof roles[number]['role']) => {
-    setRole(role);
+  const handleSelect = async (screen: keyof RootStackParamList, role: typeof roles[number]['role']) => {
+    await setRole(role);
     navigation.navigate(screen as any);
   };
 

@@ -15,14 +15,15 @@ export function LoginScreen({ navigation }: LoginScreenProps) {
   const [errors, setErrors] = useState({ email: '', password: '' });
   const auth = useAuth();
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     const emailError = validateEmail(email) ?? '';
     const passwordError = validatePassword(password) ?? '';
     setErrors({ email: emailError, password: passwordError });
 
     if (!emailError && !passwordError) {
-      auth.signIn(email, password);
-      navigation.navigate('RoleSelect');
+      const ok = await auth.signIn(email, password);
+      if (ok) navigation.navigate('RoleSelect');
+      else setErrors({ email: 'Invalid credentials', password: '' });
     }
   };
 

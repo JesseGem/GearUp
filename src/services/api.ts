@@ -1,4 +1,4 @@
-export const API_BASE_URL = 'http://localhost:8080/api';
+export const API_BASE_URL = 'http://192.168.100.5:8080/api';
 
 export type Role = 'owner' | 'dealer' | 'mechanic' | 'towing';
 
@@ -30,7 +30,12 @@ type AuthResponse = {
 };
 
 async function request<T>(path: string, options: RequestInit = {}) {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  const url = `${API_BASE_URL}${path}`;
+  try {
+    console.log('[API] request ->', url, options && options.method ? options.method : 'GET');
+  } catch (e) {}
+
+  const response = await fetch(url, {
     ...options,
     headers: {
       'Content-Type': 'application/json',
@@ -38,11 +43,18 @@ async function request<T>(path: string, options: RequestInit = {}) {
     },
   });
 
+  try {
+    console.log('[API] response', response.status, url);
+  } catch (e) {}
+
   if (!response.ok) {
     const message = await response
       .json()
       .then(body => body.detail ?? body.message)
       .catch(() => undefined);
+    try {
+      console.log('[API] error body', url, message);
+    } catch (e) {}
     throw new Error(message ?? 'GearUp could not complete that request.');
   }
 
@@ -50,7 +62,11 @@ async function request<T>(path: string, options: RequestInit = {}) {
     return undefined as T;
   }
 
-  return response.json() as Promise<T>;
+  const json = await response.json().catch(() => undefined);
+  try {
+    console.log('[API] body', url, json);
+  } catch (e) {}
+  return json as Promise<T>;
 }
 
 function normalizeUser(user: AuthResponse['user']): ApiUser {
